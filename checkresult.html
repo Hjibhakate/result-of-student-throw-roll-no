@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter 2024 Exam Results</title>
+    <style>
+        /* Your existing styles remain the same */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column; /* Ensure everything is stacked vertically */
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            text-align: center;
+            margin-bottom: 20px; /* Add margin to separate it from other content */
+        }
+
+        h1 {
+            color: #2C3E50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #34495E;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        label {
+            font-size: 18px;
+            margin-top: 10px;
+            color: #34495E;
+        }
+
+        select, input[type="text"], button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #BDC3C7;
+            outline: none;
+        }
+
+        button {
+            background-color: #3498DB;
+            color: white;
+            cursor: pointer;
+            border: none;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #2980B9;
+        }
+
+        .results {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #2C3E50;
+            background-color: #ECF0F1;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .results p {
+            margin: 5px 0;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .popup button {
+            background-color: #e74c3c;
+            border: none;
+            padding: 10px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .popup button:hover {
+            background-color: #c0392b;
+        }
+
+        .principal-container {
+            display: none;
+            text-align: center;
+            background-color: #f4f6f7;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        .principal-container input {
+            padding: 10px;
+            font-size: 16px;
+            width: 80%;
+            margin-top: 15px;
+            border-radius: 5px;
+            border: 1px solid #BDC3C7;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+
+
+
+
+
+<!-- Main Exam Results Form -->
+<div class="container">
+    <h1>Tai Godwalkar College</h1>
+    <h2>Winter 2024 Exam Results</h2>
+
+    <!-- Form for selections -->
+    <form id="examForm" onsubmit="fetchResults(event)">
+        <!-- Faculty Dropdown -->
+        <label for="faculty">Select Faculty:</label>
+        <select id="faculty" name="faculty">
+            <option value="">-- Select Faculty --</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Science">Science</option>
+            <option value="Arts">Arts</option>
+        </select><br>
+
+        <!-- Branch Dropdown -->
+        <label for="branch">Select Branch:</label>
+        <select id="branch" name="branch">
+            <option value="">-- Select Branch --</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Civil">Civil</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Electronics and Communication">Electronics and Communication</option>
+            <option value="Literature">Literature</option>
+            <option value="History">History</option>
+            <option value="Philosophy">Philosophy</option>
+        </select><br>
+
+        <!-- Roll Number Dropdown -->
+        <label for="rollNo">Select Roll No:</label>
+        <select id="rollNo" name="rollNo">
+            <option value="">-- Select Roll Number --</option>
+            <option value="12345">12345</option>
+            <option value="67890">67890</option>
+            <option value="11223">11223</option>
+            <option value="44556">44556</option>
+        </select><br>
+
+        <!-- Semester Dropdown -->
+        <label for="semester">Select Semester:</label>
+        <select id="semester" name="semester">
+            <option value="">-- Select Semester --</option>
+            <option value="1">1st Semester</option>
+            <option value="2">2nd Semester</option>
+            <option value="3">3rd Semester</option>
+            <option value="4">4th Semester</option>
+        </select><br>
+
+        <!-- Exam Name Dropdown -->
+        <label for="examName">Select Exam Name:</label>
+        <select id="examName" name="examName">
+            <option value="">-- Select Exam Name --</option>
+            <option value="Midterm">Midterm</option>
+            <option value="Final Exam">Final Exam</option>
+        </select><br>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Area to display results -->
+    <div id="result" class="results"></div>
+</div>
+
+<!-- Popup for Summer 2025 -->
+<div id="popup" class="popup">
+    <h3>Summer 2025 Results Coming Soon!</h3>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<div class="login-container">
+    <h2>Principal Login</h2>
+    <label for="principalPassword">Enter Password:</label>
+    <input type="password" id="principalPassword" placeholder="Enter Password">
+    <button onclick="loginPrincipal()">Login</button>
+
+    <!-- Login Error/Success Message -->
+    <p id="loginMessage" class="message"></p>
+</div>
+
+
+<script>
+    // Function to simulate fetching and displaying results
+    function fetchResults(event) {
+        event.preventDefault(); // Prevent form submission (page reload)
+
+        // Capture the form data
+        let faculty = document.getElementById('faculty').value;
+        let branch = document.getElementById('branch').value;
+        let rollNo = document.getElementById('rollNo').value;
+        let semester = document.getElementById('semester').value;
+        let examName = document.getElementById('examName').value;
+
+        // Show popup for Summer 2025 results
+        showPopup();
+
+        // Check if all fields are filled
+        if (faculty && branch && rollNo && semester && examName) {
+            // Simulate fetching student data based on selection
+            let resultMessage = `Exam Results for Roll Number: <strong>${rollNo}</strong><br><br>`;
+            resultMessage += `Faculty: ${faculty} | Branch: ${branch} (Semester ${semester})<br>`;
+            resultMessage += `Exam Name: ${examName}<br><br>`;
+
+            // Simulated student data based on roll number
+            let studentData = {
+                "12345": {
+                    name: "John Doe",
+                    dob: "1999-05-15",
+                    contact: "+1234567890",
+                    address: "1234 Elm Street, Springfield",
+                    marks: {Math: 80, Physics: 75, Chemistry: 90, ComputerScience: 85}
+                },
+                "67890": {
+                    name: "Jane Smith",
+                    dob: "1998-10-21",
+                    contact: "+0987654321",
+                    address: "5678 Oak Street, Springfield",
+                    marks: {Math: 88, Physics: 80, Chemistry: 85, ComputerScience: 90}
+                },
+                "11223": {
+                    name: "Alice Johnson",
+                    dob: "1997-03-12",
+                    contact: "+1122334455",
+                    address: "890 Pine Street, Springfield",
+                    marks: {Math: 95, Physics: 90, Chemistry: 85, ComputerScience: 92}
+                }
+            };
+
+            // Calculate CGPA, percentage, and grade based on marks
+            let student = studentData[rollNo];
+            if (student) {
+                let totalMarks = 0;
+                let totalSubjects = 0;
+                for (let subject in student.marks) {
+                    totalMarks += student.marks[subject];
+                    totalSubjects++;
+                }
+
+                // Calculate CGPA (assuming a 10-point scale)
+                let cgpa = (totalMarks / totalSubjects) / 10;
+
+                // Calculate percentage
+                let percentage = (totalMarks / (totalSubjects * 100)) * 100;
+
+                // Grade based on percentage
+                let grade = getGrade(percentage);
+
+                resultMessage += `Name: ${student.name}<br>`;
+                resultMessage += `Date of Birth: ${student.dob}<br>`;
+                resultMessage += `Contact: ${student.contact}<br>`;
+                resultMessage += `Address: ${student.address}<br>`;
+                resultMessage += `Marks:<br>`;
+                for (let subject in student.marks) {
+                    resultMessage += `${subject}: ${student.marks[subject]}<br>`;
+                }
+
+                resultMessage += `<br><strong>CGPA: </strong>${cgpa.toFixed(2)}<br>`;
+                resultMessage += `<strong>Percentage: </strong>${percentage.toFixed(2)}%<br>`;
+                resultMessage += `<strong>Grade: </strong>${grade}<br>`;
+            } else {
+                resultMessage += "No data available for the selected Roll Number.";
+            }
+
+            // Display result message
+            document.getElementById('result').innerHTML = resultMessage;
+        } else {
+            alert("Please fill out all fields.");
+        }
+    }
+
+    // Function to get grade based on percentage
+    function getGrade(percentage) {
+        if (percentage >= 90) return "A+";
+        if (percentage >= 80) return "A";
+        if (percentage >= 70) return "B+";
+        if (percentage >= 60) return "B";
+        if (percentage >= 50) return "C+";
+        if (percentage >= 40) return "C";
+        return "F";
+    }
+
+    function showPopup() {
+        document.getElementById('popup').style.display = 'block';
+    }
+
+    function closePopup() {
+        document.getElementById('popup').style.display = 'none';
+    }
+
+   
+ function loginPrincipal() {
+        let password = document.getElementById('principalPassword').value;
+        if (password === "7666") {
+            alert("Login successful!");
+        } else {
+            alert("Incorrect password.");
+        }
+    }
+
+
+
+
+</script>
+
+<marquee>wellcome everyone to se youre result </marquee>
+
+
+<!-- Principal Login Form -->
+<div id="principalLogin" class="principal-container">
+    <h2>Principal Login</h2>
+    <label for="principalPassword">Enter Password:</label>
+    <input type="password" id="principalPassword" placeholder="Enter Password">
+    <button onclick="loginPrincipal()">Login</button>
+
+    <p id="loginMessage" class="message"></p>
+</div>
+
+<!-- Student Data (Visible after login) -->
+<div id="studentDataSection" class="student-data" style="display: none;">
+    <h3>All Students' Data</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Roll Number</th>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+        <tbody id="studentDataTable">
+            <!-- Student data will be dynamically inserted here -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Main Exam Results Form (Visible after login) -->
+<div id="examResults" class="container" style="display: none;">
+    <h1>Tai Godwalkar College</h1>
+    <h2>Winter 2024 Exam Results</h2>
+
+    <!-- Form for selections -->
+    <form id="examForm" onsubmit="fetchResults(event)">
+        <!-- Faculty Dropdown -->
+        <label for="faculty">Select Faculty:</label>
+        <select id="faculty" name="faculty">
+            <option value="">-- Select Faculty --</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Science">Science</option>
+            <option value="Arts">Arts</option>
+        </select><br>
+
+        <!-- Branch Dropdown -->
+        <label for="branch">Select Branch:</label>
+        <select id="branch" name="branch">
+            <option value="">-- Select Branch --</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Civil">Civil</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Electronics and Communication">Electronics and Communication</option>
+            <option value="Literature">Literature</option>
+            <option value="History">History</option>
+            <option value="Philosophy">Philosophy</option>
+        </select><br>
+
+        <!-- Roll Number Dropdown -->
+        <label for="rollNo">Select Roll No:</label>
+        <select id="rollNo" name="rollNo">
+            <option value="">-- Select Roll Number --</option>
+            <option value="12345">12345</option>
+            <option value="67890">67890</option>
+            <option value="11223">11223</option>
+            <option value="44556">44556</option>
+        </select><br>
+
+        <!-- Semester Dropdown -->
+        <label for="semester">Select Semester:</label>
+        <select id="semester" name="semester">
+            <option value="">-- Select Semester --</option>
+            <option value="1">1st Semester</option>
+            <option value="2">2nd Semester</option>
+            <option value="3">3rd Semester</option>
+            <option value="4">4th Semester</option>
+        </select><br>
+
+        <!-- Exam Name Dropdown -->
+        <label for="examName">Select Exam Name:</label>
+        <select id="examName" name="examName">
+            <option value="">-- Select Exam Name --</option>
+            <option value="Midterm">Midterm</option>
+            <option value="Final Exam">Final Exam</option>
+        </select><br>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Area to display results -->
+    <div id="result" class="results"></div>
+</div>
+
+<!-- Popup for Summer 2025 -->
+<div id="popup" class="popup">
+    <h3>Summer 2025 Results Coming Soon!</h3>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+    // Simulated student data
+    const studentData = {
+        "12345": {
+            name: "John Doe",
+            dob: "1999-05-15",
+            contact: "+1234567890",
+            address: "1234 Elm Street, Springfield",
+            marks: {Math: 80, Physics: 75, Chemistry: 90, ComputerScience: 85}
+        },
+        "67890": {
+            name: "Jane Smith",
+            dob: "1998-10-21",
+            contact: "+0987654321",
+            address: "5678 Oak Street, Springfield",
+            marks: {Math: 88, Physics: 80, Chemistry: 85, ComputerScience: 90}
+        },
+        "11223": {
+            name: "Alice Johnson",
+            dob: "1997-03-12",
+            contact: "+1122334455",
+            address: "890 Pine Street, Springfield",
+            marks: {Math: 95, Physics: 90, Chemistry: 85, ComputerScience: 92}
+        }
+    };
+
+    // Function to display all student data
+    function showStudentData() {
+        const tableBody = document.getElementById('studentDataTable');
+        tableBody.innerHTML = '';  // Clear previous data
+
+        for (const rollNo in studentData) {
+            const student = studentData[rollNo];
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
+                <td>${rollNo}</td>
+                <td>${student.name}</td>
+                <td>${student.contact}</td>
+                <td>${student.address}</td>
+                <td>
+                    ${Object.entries(student.marks).map(([subject, mark]) => `${subject}: ${mark}`).join('<br>')}
+                </td>
+            `;
+            tableBody.appendChild(row);
+        }
+    }
+
+    // Function for principal login
+    function loginPrincipal() {
+        let password = document.getElementById('principalPassword').value;
+        if (password === "7666") {
+            document.getElementById('principalLogin').style.display = 'none';
+            document.getElementById('studentDataSection').style.display = 'block';  // Show student data section
+            showStudentData();  // Display all students' data
+        } else {
+            alert("Incorrect password.");
+        }
+    }
+
+    function closePopup() {
+        document.getElementById('popup').style.display = 'none';
+    }
+</script>
+
+
+
+
+</body>
+</html>
